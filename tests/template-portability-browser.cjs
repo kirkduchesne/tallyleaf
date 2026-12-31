@@ -1,7 +1,7 @@
-const { chromium } = require('playwright');
+const { launchBrowser } = require('./launch.cjs');
 const assert = require('node:assert/strict');
 (async () => {
-  const browser = await chromium.launch({ channel: 'chrome', headless: true });
+  const browser = await launchBrowser();
   try {
     const page = await browser.newPage();
     const errors = [];
@@ -10,7 +10,7 @@ const assert = require('node:assert/strict');
     page.on('dialog', (dialog) =>
       accept ? dialog.accept() : dialog.dismiss(),
     );
-    await page.goto(process.env.QUOTE_TEST_URL || 'http://localhost:8604');
+    await page.goto(process.env.QUOTE_TEST_URL || 'http://127.0.0.1:8604');
     await page.getByText('Reusable service templates', { exact: true }).click();
     await page
       .getByText('Import or export service templates', { exact: true })
@@ -134,7 +134,7 @@ const assert = require('node:assert/strict');
     assert(after.some((t) => t.name === 'Unfinished'));
     const blocked = await browser.newPage();
     blocked.on('dialog', (dialog) => dialog.accept());
-    await blocked.goto(process.env.QUOTE_TEST_URL || 'http://localhost:8604');
+    await blocked.goto(process.env.QUOTE_TEST_URL || 'http://127.0.0.1:8604');
     await blocked.evaluate(() => {
       Storage.prototype.setItem = function () {
         throw new Error('quota');

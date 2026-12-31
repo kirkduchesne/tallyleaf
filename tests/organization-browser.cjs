@@ -1,11 +1,11 @@
-const { chromium } = require('playwright');
+const { launchBrowser } = require('./launch.cjs');
 const assert = require('node:assert/strict');
 (async () => {
-  const browser = await chromium.launch({ channel: 'chrome', headless: true });
+  const browser = await launchBrowser();
   try {
     const page = await browser.newPage();
     page.on('dialog', (dialog) => dialog.accept());
-    await page.goto(process.env.QUOTE_TEST_URL || 'http://localhost:8604');
+    await page.goto(process.env.QUOTE_TEST_URL || 'http://127.0.0.1:8604');
     await page
       .getByLabel('Quote name', { exact: true })
       .fill('Sample archived quote');
