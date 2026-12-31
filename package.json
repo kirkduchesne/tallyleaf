@@ -7,27 +7,29 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "next typegen && tsc --noEmit",
-    "test": "tsc lib/*.ts --outDir .test-build --module commonjs --target es2020 --esModuleInterop --skipLibCheck && node tests/run.cjs"
+    "test": "tsc lib/*.ts --outDir .test-build --module commonjs --target es2020 --esModuleInterop --skipLibCheck && node tests/run.cjs",
+    "test:browser": "node --test --test-concurrency=1 --test-timeout=120000 \"tests/*browser*.cjs\""
   },
   "dependencies": {
     "@radix-ui/react-slot": "1.5.0",
     "class-variance-authority": "0.7.0",
     "clsx": "2.0.0",
-    "next": "15.5.29",
+    "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "tailwind-merge": "1.14.0"
   },
   "devDependencies": {
-    "@types/node": "18.17.14",
-    "@types/react": "19.3.0",
+    "@types/node": "22.20.8",
+    "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
-    "autoprefixer": "10.4.15",
-    "postcss": "8.5.31",
-    "tailwindcss": "3.4.1",
-    "typescript": "5.3.3"
+    "autoprefixer": "10.7.1",
+    "playwright": "1.66.1",
+    "postcss": "8.5.35",
+    "tailwindcss": "3.4.19",
+    "typescript": "5.9.3"
   },
   "engines": {
-    "node": ">=22.23.4 <23"
+    "node": ">=22.24.0 <23"
   }
 }

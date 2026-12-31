@@ -1,12 +1,11 @@
-// Run with Playwright available externally and the app listening on QUOTE_TEST_URL.
-const { chromium } = require('playwright');
+const { launchBrowser } = require('./launch.cjs');
 const assert = require('node:assert/strict');
 (async () => {
-  const browser = await chromium.launch({ channel: 'chrome', headless: true });
+  const browser = await launchBrowser();
   try {
     const page = await browser.newPage();
     page.on('dialog', (dialog) => dialog.accept());
-    await page.goto(process.env.QUOTE_TEST_URL || 'http://localhost:8504');
+    await page.goto(process.env.QUOTE_TEST_URL || 'http://127.0.0.1:8604');
     await page.getByRole('button', { name: 'Save draft', exact: true }).click();
     await page.evaluate(() => {
       window.restoreStorage = Storage.prototype.setItem;
@@ -60,10 +59,10 @@ const assert = require('node:assert/strict');
 });
 
 (async () => {
-  const browser = await chromium.launch({ channel: 'chrome', headless: true });
+  const browser = await launchBrowser();
   try {
     const page = await browser.newPage();
-    await page.goto(process.env.QUOTE_TEST_URL || 'http://localhost:8504');
+    await page.goto(process.env.QUOTE_TEST_URL || 'http://127.0.0.1:8604');
     await page
       .getByLabel('Quote name', { exact: true })
       .fill('  Padded quote  ');

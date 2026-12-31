@@ -1,8 +1,8 @@
-const { chromium } = require('playwright');
+const { launchBrowser } = require('./launch.cjs');
 const assert = require('node:assert/strict');
 const path = require('node:path');
 (async () => {
-  const browser = await chromium.launch({ channel: 'chrome', headless: true });
+  const browser = await launchBrowser();
   try {
     const page = await browser.newPage({
       viewport: { width: 1280, height: 900 },
@@ -10,7 +10,7 @@ const path = require('node:path');
     const errors = [];
     page.on('pageerror', (e) => errors.push(e.message));
     page.on('dialog', (d) => d.accept());
-    await page.goto(process.env.QUOTE_TEST_URL || 'http://localhost:8504');
+    await page.goto(process.env.QUOTE_TEST_URL || 'http://127.0.0.1:8604');
     await page
       .getByLabel('Quote name', { exact: true })
       .fill('Sample website estimate');
@@ -55,7 +55,7 @@ const path = require('node:path');
       .click();
     await page.getByText('Saved revision history', { exact: true }).click();
     await page.screenshot({
-      path: path.join(__dirname, '../docs/preview.png'),
+      path: path.join(process.env.SCREENSHOT_DIR || 'test-results', 'worksheet.png'),
       fullPage: true,
     });
     await page.setViewportSize({ width: 375, height: 812 });
@@ -65,7 +65,7 @@ const path = require('node:path');
       ),
     );
     await page.screenshot({
-      path: '/tmp/quote-builder-2026-mobile.png',
+      path: 'test-results/quote-builder-2026-mobile.png',
       fullPage: true,
     });
     await page.evaluate(() => {

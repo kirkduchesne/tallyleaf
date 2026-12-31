@@ -6,7 +6,7 @@
 
 ## Run
 
-Use Node 22.23.4 (`nvm use`), then:
+Use Node 22.24.0 (`nvm use`), then:
 
 ```sh
 npm ci
@@ -61,23 +61,14 @@ npm run typecheck
 npm run build
 ```
 
-The domain tests cover money boundaries, draft/template/revision schemas, archive filtering, identifier reservations, backup roundtrips and limits, immutable restoration, and stale-storage protection. CI runs domain tests and the production build with pinned actions and the Node version in `.nvmrc` (22.23.4).
+The domain tests cover money boundaries, draft/template/revision schemas, archive filtering, identifier reservations, backup roundtrips and limits, immutable restoration, and stale-storage protection. CI runs domain tests and the production build with pinned actions and the Node version in `.nvmrc` (22.24.0).
 
-Browser checks use an externally supplied Playwright runtime. Start the production app, set `QUOTE_TEST_URL` to its URL, then run:
+After `npm run build`, run `npm start -- --hostname 127.0.0.1 --port 8604` in one terminal and `npm run test:browser` in another. The tests use the pinned Playwright package and installed Chrome. Set `CHROME_PATH` to a Chromium executable to use a different browser build, or `QUOTE_TEST_URL` to test a different server. Screenshots go to the ignored `test-results/` directory.
 
-```sh
-export QUOTE_TEST_URL=http://localhost:8604
-for suite in browser-regressions templates-browser backups-browser worksheet-browser revisions-browser template-portability-browser organization-browser workflow-2026-browser print-2026-browser; do
-  node "tests/$suite.cjs"
-done
-```
-
-The four inherited suites default to port 8504; the five 2026 suites default to 8604. Set the variable explicitly when using another port. They cover real browser persistence, imports and downloads, interrupted edits, storage failures, retained source identities, keyboard recovery, mobile overflow, and print output. The worksheet suite refreshes the sample screenshot.
-
-Local verification used Node 20.19.0 and current Chrome. After the Tallyleaf redesign, the static production build reported 22.5 kB for the root route and 110 kB first-load JavaScript (previously 18.9 kB and 106 kB); these are build measurements, not a claim about page speed on users’ devices.
+Browser checks cover persistence, imports and downloads, interrupted edits, storage failures, retained source identities, keyboard recovery, mobile overflow and print output.
 
 ## Technology and credits
 
-Next.js 15.5.29, React 19.3.1, TypeScript 5.3.3, and Tailwind CSS 3.4.1. Dependencies are pinned; review advisories and upgrade them before production deployment.
+Next.js 16.5.3, React 19.3.1, TypeScript 5.9.3 and Tailwind CSS 3.4.19. Next.js uses Turbopack for development and production builds. Check the full dependency tree with `npm audit` and the production tree with `npm audit --omit=dev` before deploying.
 
 Card, Badge, Textarea and Alert follow the shadcn/ui source patterns; Separator and NativeSelect are dependency-free equivalents that avoid adding Radix packages. Button and Input retain their original shadcn/ui source from revision [`c21ecfb665214e18cd5914ea319f925cd676e786`](https://github.com/shadcn-ui/ui/tree/c21ecfb665214e18cd5914ea319f925cd676e786), under `apps/www/registry/default/ui/`. The upstream MIT license is preserved in [SHADCN-LICENSE.md](SHADCN-LICENSE.md).

@@ -1,14 +1,14 @@
-const { chromium } = require('playwright');
+const { launchBrowser } = require('./launch.cjs');
 const assert = require('node:assert/strict');
 (async () => {
-  const browser = await chromium.launch({ channel: 'chrome', headless: true });
+  const browser = await launchBrowser();
   try {
     const page = await browser.newPage();
     let accept = true;
     page.on('dialog', (dialog) =>
       accept ? dialog.accept() : dialog.dismiss(),
     );
-    await page.goto(process.env.QUOTE_TEST_URL || 'http://localhost:8504');
+    await page.goto(process.env.QUOTE_TEST_URL || 'http://127.0.0.1:8604');
     await page
       .getByLabel('Quote name', { exact: true })
       .fill('Sample estimate');
@@ -76,7 +76,7 @@ const assert = require('node:assert/strict');
     );
     const fresh = await browser.newPage();
     fresh.on('dialog', (d) => d.accept());
-    await fresh.goto(process.env.QUOTE_TEST_URL || 'http://localhost:8504');
+    await fresh.goto(process.env.QUOTE_TEST_URL || 'http://127.0.0.1:8604');
     await fresh
       .getByText('Import or export quote backups', { exact: true })
       .click();
@@ -123,7 +123,7 @@ const assert = require('node:assert/strict');
     );
     const delayed = await browser.newPage();
     delayed.on('dialog', (d) => d.accept());
-    await delayed.goto(process.env.QUOTE_TEST_URL || 'http://localhost:8504');
+    await delayed.goto(process.env.QUOTE_TEST_URL || 'http://127.0.0.1:8604');
     await delayed
       .getByText('Import or export quote backups', { exact: true })
       .click();

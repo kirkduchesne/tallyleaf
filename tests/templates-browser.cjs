@@ -1,14 +1,14 @@
 // Requires an externally supplied Playwright runtime and a running application.
-const { chromium } = require('playwright');
+const { launchBrowser } = require('./launch.cjs');
 const assert = require('node:assert/strict');
 (async () => {
-  const browser = await chromium.launch({ channel: 'chrome', headless: true });
+  const browser = await launchBrowser();
   try {
     const page = await browser.newPage();
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
     page.on('dialog', dialog => dialog.accept());
-    await page.goto(process.env.QUOTE_TEST_URL || 'http://localhost:8504');
+    await page.goto(process.env.QUOTE_TEST_URL || 'http://127.0.0.1:8604');
     await page.getByText('Reusable service templates', { exact: true }).click();
     await page.getByLabel('Template name', { exact: true }).fill('Sample service');
     await page.getByLabel('Template description', { exact: true }).fill('Sample consultation');

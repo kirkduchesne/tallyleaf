@@ -1,13 +1,13 @@
-const { chromium } = require('playwright');
+const { launchBrowser } = require('./launch.cjs');
 const assert = require('node:assert/strict');
 (async () => {
-  const browser = await chromium.launch({ channel: 'chrome', headless: true });
+  const browser = await launchBrowser();
   try {
     const page = await browser.newPage();
     const errors = [];
     page.on('pageerror', (e) => errors.push(e.message));
     page.on('dialog', (d) => d.accept());
-    await page.goto(process.env.QUOTE_TEST_URL || 'http://localhost:8604');
+    await page.goto(process.env.QUOTE_TEST_URL || 'http://127.0.0.1:8604');
     await page
       .getByLabel('Quote name', { exact: true })
       .fill('Sample revision quote');
@@ -146,7 +146,7 @@ const assert = require('node:assert/strict');
     const failed = await browser.newPage();
     failed.on('dialog', (dialog) => dialog.accept());
     failed.on('pageerror', (error) => errors.push(error.message));
-    await failed.goto(process.env.QUOTE_TEST_URL || 'http://localhost:8604');
+    await failed.goto(process.env.QUOTE_TEST_URL || 'http://127.0.0.1:8604');
     await failed
       .getByRole('button', { name: 'Save draft', exact: true })
       .click();
@@ -219,7 +219,7 @@ const assert = require('node:assert/strict');
     await corrupt.addInitScript(() =>
       localStorage.setItem('quote-builder-revisions-v1', '{'),
     );
-    await corrupt.goto(process.env.QUOTE_TEST_URL || 'http://localhost:8604');
+    await corrupt.goto(process.env.QUOTE_TEST_URL || 'http://127.0.0.1:8604');
     await corrupt
       .getByRole('button', { name: 'Save draft', exact: true })
       .click();
@@ -247,7 +247,7 @@ const assert = require('node:assert/strict');
       }),
     );
     await unavailable.goto(
-      process.env.QUOTE_TEST_URL || 'http://localhost:8604',
+      process.env.QUOTE_TEST_URL || 'http://127.0.0.1:8604',
     );
     await unavailable.getByLabel('Quote name', { exact: true }).waitFor();
     await unavailable
